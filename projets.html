@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projets – Fatoumata Binta Diallo</title>
+<meta name="description" content="Projets cybersécurité de Fatoumata Binta Diallo : investigation SOC Active Directory, labs Elastic et Wazuh, plateforme de pentesting, développement.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top">
+  <a class="logo" href="index.html">Binta Diallo<small>Cybersécurité · SOC · DevSecOps</small></a>
+  <nav aria-label="Navigation principale"><a href="projets.html" aria-current="page">Projets</a><a href="apropos.html">À propos</a></nav>
+</header>
+<main id="contenu">
+<h1 class="pt">Projets</h1>
+<p class="page-intro">Des labs construits de bout en bout, de la collecte de journaux à la réponse automatisée, et le développement qui va avec. Chaque projet est documenté sur GitHub.</p>
+
+<div class="filters" role="group" aria-label="Filtrer les projets">
+  <button class="on" data-f="all" aria-pressed="true">Tous</button><button data-f="cyber" aria-pressed="false">Cybersécurité</button><button data-f="devops" aria-pressed="false">DevOps</button><button data-f="dev" aria-pressed="false">Développement</button>
+</div>
+<p class="filter-count" id="filter-count" aria-live="polite"></p>
+
+<section id="projets" aria-label="Liste des projets">
+
+  <article class="proj" data-c="cyber">
+    <span class="num" aria-hidden="true">01</span>
+    <div>
+      <p class="badges"><span class="badge sev-high">Sévérité haute</span><span class="badge cat">Investigation SOC</span></p>
+      <h3>Compromission d'un domaine Active Directory</h3>
+      <p>Projet d'équipe (3 personnes, 4A STI). À partir de 267 alertes : qualification de l'incident, reconstitution de la chaîne d'attaque, 5 machines compromises identifiées, plan de remédiation et rapport pour un client non technique.</p>
+      <div class="keyfigs">
+        <div><b>267</b><span>alertes triées</span></div>
+        <div><b>63</b><span>événements DFIR-IRIS</span></div>
+        <div><b>27</b><span>indicateurs de compromission</span></div>
+        <div><b>5</b><span>machines compromises</span></div>
+      </div>
+      <ol class="chain" aria-label="Chaîne d'attaque reconstituée, techniques MITRE ATT&amp;CK">
+        <li>Accès initial <i>T1204.004</i></li><li>Élévation de privilèges <i>T1548.002</i></li><li>Évasion <i>T1562.001</i></li><li>Mouvement latéral <i>T1047</i></li><li>Persistance <i>T1053.005</i></li><li>Vol d'identifiants <i>T1552.001</i></li><li>Domain Admin <i>T1649</i></li><li>Compromission du domaine <i>T1003.006</i></li><li>Aveuglement du SOC <i>T1562.001</i></li>
+      </ol>
+      <p class="meta">Splunk · Sysmon · Suricata · DFIR-IRIS · MITRE ATT&amp;CK — <a href="https://github.com/BintaTD/soc-investigation-active-directory">Voir sur GitHub</a></p>
+    </div>
+  </article>
+
+  <article class="proj" data-c="cyber">
+    <span class="num" aria-hidden="true">02</span>
+    <div>
+      <p class="badges"><span class="badge sev-med">Détection</span><span class="badge cat">Lab SOC</span></p>
+      <h3>Lab SOC avec Elastic</h3>
+      <p>Domaine Active Directory sur 3 réseaux, collecte centralisée des journaux Windows (Sysmon, WEF, Winlogbeat) et Linux (auditd, Filebeat), règles de détection dans Elastic Security.</p>
+      <div class="keyfigs">
+        <div><b>5</b><span>règles Elastic Security</span></div>
+        <div><b>3</b><span>réseaux, Windows et Linux</span></div>
+      </div>
+      <p class="meta">Elastic · Kibana · Sysmon — <a href="https://github.com/BintaTD/soc-lab-elastic">GitHub</a></p>
+    </div>
+  </article>
+
+  <article class="proj" data-c="cyber">
+    <span class="num" aria-hidden="true">03</span>
+    <div>
+      <p class="badges"><span class="badge sev-high">Niveau 12</span><span class="badge cat">Réponse automatisée</span></p>
+      <h3>Lab Wazuh : brute force SSH bloqué automatiquement</h3>
+      <p>Attaque par dictionnaire avec Hydra, règle de corrélation personnalisée rattachée à MITRE ATT&amp;CK (T1110.001), Active Response avec iptables, validation chronométrée.</p>
+      <div class="keyfigs">
+        <div><b>120&nbsp;s</b><span>de blocage par pare-feu</span></div>
+        <div><b>6 / 30&nbsp;s</b><span>échecs SSH avant alerte</span></div>
+      </div>
+      <p class="meta">Wazuh · iptables · Hydra — <a href="https://github.com/BintaTD/soc-lab-wazuh">GitHub</a></p>
+    </div>
+  </article>
+
+  <article class="proj" data-c="devops cyber">
+    <span class="num" aria-hidden="true">04</span>
+    <div>
+      <p class="badges"><span class="badge sev-low">DevSecOps</span><span class="badge cat">Plateforme</span></p>
+      <h3>Plateforme de pentesting à la demande</h3>
+      <p>Projet de groupe : un utilisateur loue un conteneur Docker durci et obtient un terminal dans son navigateur. Auto-réparation des pannes par un Watcher. J'ai écrit le Vagrantfile, les playbooks Ansible et la liaison front-end/back-end.</p>
+      <p class="meta">Vagrant · Ansible · Docker · Traefik · Flask — <a href="https://github.com/BintaTD/projet_ODP">GitHub</a></p>
+    </div>
+  </article>
+
+  <article class="proj" data-c="cyber dev">
+    <span class="num" aria-hidden="true">05</span>
+    <div>
+      <p class="badges"><span class="badge sev-low">Sensibilisation</span><span class="badge cat">Application web</span></p>
+      <h3>Le Mur des Mots de Passe</h3>
+      <p>Application de médiation scientifique pour collégiens et lycéens : analyse d'un mot de passe, attaque en direct par dictionnaire et mutations, verdict pédagogique.</p>
+      <p class="meta">Python · Flask · Docker — <a href="https://github.com/awa-b/Sensibilisation-aux-mdp">GitHub</a></p>
+    </div>
+  </article>
+
+  <article class="proj" data-c="dev">
+    <span class="num" aria-hidden="true">06</span>
+    <div>
+      <p class="badges"><span class="badge cat">Programmation système</span></p>
+      <h3>mini-glibC</h3>
+      <p>Réécriture d'une partie de la libc au-dessus des appels système, seize commandes Unix et un shell avec redirections.</p>
+      <div class="keyfigs">
+        <div><b>16</b><span>commandes Unix réécrites</span></div>
+      </div>
+      <p class="meta">C · programmation système — <a href="https://github.com/BintaTD/mini-glibC">GitHub</a></p>
+    </div>
+  </article>
+
+  <article class="proj" data-c="dev">
+    <span class="num" aria-hidden="true">07</span>
+    <div>
+      <p class="badges"><span class="badge cat">Algorithmique</span></p>
+      <h3>Simulateur de jeux de la vie</h3>
+      <p>Projet d'équipe en Java : algorithme naïf de Conway, voisinage de Margolus et version accélérée Hashlife.</p>
+      <p class="meta">Java · Swing — <a href="https://github.com/BintaTD/jeu-de-la-vie">GitHub</a></p>
+    </div>
+  </article>
+
+  <article class="proj" data-c="dev">
+    <span class="num" aria-hidden="true">08</span>
+    <div>
+      <p class="badges"><span class="badge cat">Distribué</span></p>
+      <h3>AI Battle Simulator</h3>
+      <p>Simulateur de bataille distribué : réseau en C, moteur de jeu et IA en Python, communiquant par IPC.</p>
+      <p class="meta">C · Python — <a href="https://github.com/diallocode/Projet_Reseau">GitHub</a></p>
+    </div>
+  </article>
+
+  <article class="proj" data-c="dev">
+    <span class="num" aria-hidden="true">09</span>
+    <div>
+      <p class="badges"><span class="badge cat">Divers</span></p>
+      <h3>Autres projets</h3>
+      <p>Bataille navale en Java (Swing, bot à deux phases de chasse) · application web PHP avec sessions et base de données · serveur Apache2 sous Gentoo en environnement virtualisé.</p>
+      <p class="meta"><a href="https://github.com/BintaTD/Bataille-navale">Bataille navale</a> · <a href="https://github.com/BintaTD/patrimoine-php">PHP</a></p>
+    </div>
+  </article>
+
+</section>
+</main>
+<footer>
+  <span>© <span id="y"></span> Fatoumata Binta Diallo</span>
+  <a href="https://github.com/BintaTD">github.com/BintaTD</a>
+</footer>
+<script src="js/script.js"></script>
+</body>
+</html>

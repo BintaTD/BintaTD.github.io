@@ -1,294 +1,59 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fatoumata Binta Diallo – Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio cybersécurité – Fatoumata Binta Diallo</title>
+<meta name="description" content="Étudiante ingénieure en 4e année STI à l'INSA Centre Val de Loire. Labs SOC, investigation Active Directory, DevSecOps. Stage de 16 à 20 semaines dès le 5 avril 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top">
+  <a class="logo" href="index.html">Binta Diallo<small>Cybersécurité · SOC · DevSecOps</small></a>
+  <nav aria-label="Navigation principale"><a href="projets.html">Projets</a><a href="apropos.html">À propos</a></nav>
+</header>
+<main id="contenu" class="home">
+<section class="hero">
+  <p class="kicker">Stage 16 à 20 semaines · dès le 5 avril 2027</p>
+  <h1>Je détecte les attaques, puis j'<em>automatise</em> la réponse.</h1>
+  <p class="lead">Fatoumata Binta Diallo, étudiante ingénieure en 4<sup>e</sup> année Sécurité et Technologies Informatiques à l'INSA Centre Val de Loire. Je cherche un <strong>stage de 16 à 20 semaines à partir du 5 avril 2027</strong>, sous convention INSA, en cybersécurité : SOC, détection, DevSecOps.</p>
+  <p class="cta"><a class="btn" href="projets.html">Voir mes projets</a> <a class="btn alt" href="cv/CV_Dev_FullStack_1page.pdf" download>Télécharger mon CV (PDF)</a></p>
+</section>
 
-  <!-- NAVIGATION -->
-  <nav>
-    <span class="nav-logo">FBD.</span>
-    <ul>
-      <li><a href="#about">À propos</a></li>
-      <li><a href="#skills">Compétences</a></li>
-      <li><a href="#parcours">Parcours</a></li>
-      <li><a href="#projects">Projets</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
+<section class="stats" aria-label="Chiffres clés">
+  <div><b>267</b><span>alertes triées lors de l'investigation d'un domaine Active Directory compromis</span></div>
+  <div><b>63</b><span>événements et 27 indicateurs documentés dans le case DFIR-IRIS</span></div>
+  <div><b>5</b><span>règles de détection Elastic Security écrites dans mon lab SOC</span></div>
+  <div><b>120&nbsp;s</b><span>de blocage automatique de l'attaquant par ma règle Wazuh</span></div>
+</section>
 
-  <!-- HERO -->
-  <section id="hero">
-    <div class="hero-text">
-      <span class="hero-tag">🎓 Alternance – Sept. 2026</span>
-      <h1>
-        <span class="name">Fatoumata Binta</span>
-        Diallo<span class="dot">.</span>
-      </h1>
-      <p class="hero-desc">
-        Étudiante ingénieure en Sécurité &amp; Technologies de l'Information à l'INSA Centre Val de Loire.
-        Passionnée par le développement Java et la cybersécurité.
-      </p>
-      <div class="hero-cta">
-        <a href="#projects" class="btn-primary">Voir mes projets</a>
-        <a href="#contact" class="btn-ghost">Me contacter</a>
-        <a href="cv/CV_Dev_FullStack_1page.pdf" download class="btn-cv">⬇ Télécharger mon CV</a>
-      </div>
-    </div>
-    <div class="hero-visual">
-      <div class="hero-blob">
-        <span class="hero-initials">FBD</span>
-      </div>
-    </div>
-  </section>
+<figure class="rule" aria-label="Extrait d'une règle de détection Wazuh">
+  <figcaption><span>local_rules.xml — mon lab Wazuh</span><span>MITRE T1110.001</span></figcaption>
+<pre><code>&lt;rule id="100002" <b>level="12"</b> frequency="6" timeframe="30"&gt;
+  &lt;if_matched_sid&gt;5760&lt;/if_matched_sid&gt;
+  &lt;same_source_ip /&gt;
+  &lt;mitre&gt;&lt;id&gt;T1110.001&lt;/id&gt;&lt;/mitre&gt;
+&lt;/rule&gt;</code></pre>
+  <p>6 échecs SSH en 30&nbsp;s depuis la même IP&nbsp;: alerte de niveau 12, puis <strong>blocage automatique de l'attaquant par pare-feu pendant 120&nbsp;s</strong>.</p>
+</figure>
 
-  <!-- À PROPOS -->
-  <section id="about">
-    <div class="section-inner">
-      <p class="section-label fade-in">Qui suis-je ?</p>
-      <h2 class="fade-in">À propos de moi</h2>
-      <div class="about-grid">
-        <div class="about-text fade-in">
-          <p>
-            Je suis en 3ème année à l'INSA Centre Val de Loire, spécialité STI (Sécurité et Technologies de l'Information).
-            Passionnée par le développement logiciel et la sécurité informatique, je cherche une alternance
-            pour mettre en pratique mes compétences et continuer à apprendre dans un environnement professionnel stimulant.
-          </p>
-        </div>
-        <div class="about-stats fade-in">
-          <div class="stat-card">
-            <div class="stat-number">3<span>A</span></div>
-            <div class="stat-label">INSA Centre Val de Loire</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-number">5<span>+</span></div>
-            <div class="stat-label">Projets réalisés</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-number">2<span>ans</span></div>
-            <div class="stat-label">Durée d'alternance visée</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-number">Sept<span>.</span></div>
-            <div class="stat-label">Disponibilité 2026</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- COMPÉTENCES -->
-  <section id="skills">
-    <div class="section-inner">
-      <p class="section-label fade-in">Ce que je maîtrise</p>
-      <h2 class="fade-in">Compétences</h2>
-      <ul class="fade-in">
-        <li>Java / POO</li>
-        <li>C / Programmation système</li>
-        <li>PHP / Web</li>
-        <li>Git & travail collaboratif</li>
-        <li>Linux – Administration système</li>
-        <li>Apache2 / Gentoo</li>
-        <li>Algorithmes & IA</li>
-        <li>Cybersécurité</li>
-        <li>Réseaux</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- PARCOURS -->
-  <section id="parcours">
-    <div class="section-inner">
-      <p class="section-label fade-in">Mon chemin</p>
-      <h2 class="fade-in">Parcours académique</h2>
-      <div class="parcours-grid">
-
-        <div class="timeline fade-in">
-          <div class="timeline-item">
-            <div class="timeline-date">2025 – 2028</div>
-            <div class="timeline-content">
-              <span class="timeline-badge">En cours</span>
-              <h3>Diplôme d'ingénieur – STI</h3>
-              <p>Sécurité et Technologies de l'Information</p>
-              <span class="timeline-school">INSA Centre Val de Loire, Bourges</span>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-date">2023 – 2025</div>
-            <div class="timeline-content">
-              <h3>Licence Informatique (L1 & L2)</h3>
-              <p>Bases solides en algorithmique, programmation et mathématiques.</p>
-              <span class="timeline-school">Université de Caen Normandie</span>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-date">2023</div>
-            <div class="timeline-content">
-              <h3>Baccalauréat Scientifique</h3>
-              <p>Spécialité Sciences, mention obtenue.</p>
-              <span class="timeline-school">Lycée Saint-Georges, Conakry (Guinée)</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="langues fade-in">
-          <h3 class="langues-title">Langues</h3>
-          <div class="langue-item">
-            <div class="langue-info">
-              <span class="langue-nom">Français</span>
-              <span class="langue-niveau">Bilingue</span>
-            </div>
-            <div class="langue-bar"><div class="langue-fill" style="width:100%; background: var(--c1)"></div></div>
-          </div>
-          <div class="langue-item">
-            <div class="langue-info">
-              <span class="langue-nom">Anglais</span>
-              <span class="langue-niveau">B2</span>
-            </div>
-            <div class="langue-bar"><div class="langue-fill" style="width:75%; background: var(--c5)"></div></div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- PROJETS -->
-  <section id="projects">
-    <div class="section-inner">
-      <p class="section-label fade-in">Ce que j'ai construit</p>
-      <h2 class="fade-in">Projets</h2>
-      <div class="projects-grid">
-
-        <article class="project-card featured fade-in">
-          <div class="featured-content">
-            <span class="featured-badge">⭐ Projet phare</span>
-            <div class="project-num">01</div>
-            <h3>Jeu de la Vie</h3>
-            <p>Implémentation en Java de l'automate cellulaire de Conway. Simulation de vie artificielle avec interface graphique, gestion des générations et patterns prédéfinis. Projet réalisé en équipe avec Git.</p>
-            <div class="project-tags">
-              <span class="project-tag">Java</span>
-              <span class="project-tag">POO</span>
-              <span class="project-tag">Git</span>
-              <span class="project-tag">Simulation</span>
-            </div>
-            <a href="https://github.com/BintaTD/jeu-de-la-vie" target="_blank">Voir sur GitHub</a>
-          </div>
-        </article>
-
-        <article class="project-card fade-in">
-          <div class="project-num">02</div>
-          <h3>Bataille Navale</h3>
-          <p>Jeu de Bataille Navale en Java développé en collaboration avec interface graphique Swing. Implémentation d'un bot intelligent avec stratégie de chasse en deux phases.</p>
-          <div class="project-tags">
-            <span class="project-tag">Java</span>
-            <span class="project-tag">Swing</span>
-            <span class="project-tag">POO</span>
-            <span class="project-tag">Git</span>
-            <span class="project-tag">MVC</span>
-          </div>
-          <a href="https://github.com/BintaTD/Bataille-navale" target="_blank">Voir sur GitHub</a>
-        </article>
-
-        <article class="project-card fade-in">
-          <div class="project-num">03</div>
-          <h3>Mini GlibC</h3>
-          <p>Réimplémentation de fonctions de la bibliothèque standard C en bas niveau. Gestion mémoire, chaînes et appels système.</p>
-          <div class="project-tags">
-            <span class="project-tag">C</span>
-            <span class="project-tag">Système</span>
-            <span class="project-tag">Mémoire</span>
-          </div>
-          <a href="https://github.com/BintaTD/mini-glibC" target="_blank">Voir sur GitHub</a>
-        </article>
-
-        <article class="project-card fade-in">
-          <div class="project-num">04</div>
-          <h3>Projet PHP</h3>
-          <p>Application web en PHP avec gestion de sessions, cookies et base de données.</p>
-          <div class="project-tags">
-            <span class="project-tag">PHP</span>
-            <span class="project-tag">Web</span>
-            <span class="project-tag">Sessions</span>
-          </div>
-          <a href="https://github.com/BintaTD/patrimoine-php" target="_blank">Voir sur GitHub</a>
-        </article>
-
-        <article class="project-card fade-in">
-          <div class="project-num">05</div>
-          <h3>Serveur Linux – Apache2</h3>
-          <p>Configuration d'un serveur web Apache2 sur Gentoo dans un environnement virtualisé. Gestion SSL et virtual hosts.</p>
-          <div class="project-tags">
-            <span class="project-tag">Linux</span>
-            <span class="project-tag">Apache2</span>
-            <span class="project-tag">Gentoo</span>
-            <span class="project-tag">Admin sys</span>
-          </div>
-          <a href="#">En savoir plus</a>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="section-inner">
-      <p class="section-label fade-in">Travaillons ensemble</p>
-      <h2 class="fade-in">Contact</h2>
-      <div class="contact-grid">
-        <div class="contact-text fade-in">
-          <p>Tu peux me contacter par email ou retrouver mes projets sur GitHub et LinkedIn.</p>
-          <div class="contact-links">
-            <a href="mailto:fatoumatabintatangalydiallo@gmail.com" class="contact-link">
-              <div class="contact-link-icon">✉️</div>
-              <div>
-                <span class="contact-link-label">Email</span>
-                <span class="contact-link-value"><span class="__cf_email__" data-cfemail="fatoumatabintatangalydiallo@gmail.com">fatoumatabintatangalydiallo@gmail.com</span></span>
-              </div>
-            </a>
-            <a href="https://github.com/BintaTD" target="_blank" class="contact-link">
-              <div class="contact-link-icon">🐙</div>
-              <div>
-                <span class="contact-link-label">GitHub</span>
-                <span class="contact-link-value">github.com/BintaTD</span>
-              </div>
-            </a>
-            <a href="https://www.linkedin.com/in/fatoumata-binta-diallo-94b1262b2/" target="_blank" class="contact-link">
-              <div class="contact-link-icon">💼</div>
-              <div>
-                <span class="contact-link-label">LinkedIn</span>
-                <span class="contact-link-value">Fatoumata Binta Diallo</span>
-              </div>
-            </a>
-          </div>
-        </div>
-        <div class="contact-availability fade-in">
-          <div class="availability-title">
-            <span class="availability-dot"></span>
-            Disponible pour une alternance
-          </div>
-          <p class="availability-text">
-            Je recherche une alternance de 2 ans à partir de septembre 2026,
-            dans les domaines du développement Java, de la cybersécurité ou de l'administration système.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <span>© <span id="year"></span> Fatoumata Binta Diallo</span>
-    <span>INSA Centre Val de Loire –– STI</span>
-  </footer>
-
-  <script src="java/script.js"></script>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<nav aria-label="Sommaire du portfolio">
+<ul class="index">
+<li><a href="projets.html"><span class="num">01</span><span><b>Projets</b><span class="desc">Labs SOC, investigation Active Directory, plateforme de pentesting, développement.</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a href="apropos.html#competences"><span class="num">02</span><span><b>Compétences</b><span class="desc">Détection, systèmes et réseaux, DevOps, développement.</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a href="apropos.html#parcours"><span class="num">03</span><span><b>Parcours</b><span class="desc">INSA Centre Val de Loire, Orange Digital Center, IRIS INSA, TOEIC 905/990.</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a href="apropos.html#contact"><span class="num">04</span><span><b>Contact</b><span class="desc">Stage en cybersécurité, 16 à 20 semaines dès le 5 avril 2027.</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+</ul>
+</nav>
+</main>
+<footer>
+  <span>© <span id="y"></span> Fatoumata Binta Diallo</span>
+  <a href="https://github.com/BintaTD">github.com/BintaTD</a>
+</footer>
+<script src="js/script.js"></script>
 </body>
 </html>
