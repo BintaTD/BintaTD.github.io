@@ -12,48 +12,63 @@
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
-<header class="top">
-  <a class="logo" href="index.html">Binta Diallo<small>Cybersécurité · SOC · DevSecOps</small></a>
-  <nav aria-label="Navigation principale"><a href="projets.html">Projets</a><a href="apropos.html">À propos</a></nav>
-</header>
-<main id="contenu" class="home">
-<section class="hero">
-  <p class="kicker">Stage 16 à 20 semaines · dès le 5 avril 2027</p>
-  <h1>Je détecte les attaques, puis j'<em>automatise</em> la réponse.</h1>
-  <p class="lead">Fatoumata Binta Diallo, étudiante ingénieure en 4<sup>e</sup> année Sécurité et Technologies Informatiques à l'INSA Centre Val de Loire. Je cherche un <strong>stage de 16 à 20 semaines à partir du 5 avril 2027</strong>, sous convention INSA, en cybersécurité : SOC, détection, DevSecOps.</p>
-  <p class="cta"><a class="btn" href="projets.html">Voir mes projets</a> <a class="btn alt" href="cv/CV_Dev_FullStack_1page.pdf" download>Télécharger mon CV (PDF)</a></p>
+<header class="top"><div class="top-in">
+  <a class="logo" href="index.html">Binta Diallo<small>Cybersécurité · SOC · Détection</small></a>
+  <nav aria-label="Navigation principale"><a href="projets.html">Projets</a><a href="apropos.html">À propos</a><a href="apropos.html#contact">Contact</a></nav>
+</div></header>
+<main id="contenu">
+
+<section class="wrap hero">
+  <div class="hero-main">
+    <p class="kicker mono">Stage 16 à 20 semaines · dès le 5 avril 2027</p>
+    <p class="name">Fatoumata Binta Diallo</p>
+    <h1>Je détecte les attaques, puis j'<em>automatise</em> la réponse.</h1>
+    <p class="lead">Étudiante ingénieure en 4<sup>e</sup> année Sécurité et Technologies Informatiques à l'INSA Centre Val de Loire. Je cherche un <strong>stage de 16 à 20 semaines à partir du 5 avril 2027</strong>, sous convention INSA, en cybersécurité : SOC, détection, systèmes et réseaux.</p>
+    <p class="cta"><a class="btn" href="projets.html">Voir mes projets</a> <a class="btn alt" href="cv/CV_Dev_FullStack_1page.pdf" download>Télécharger mon CV (PDF)</a></p>
+  </div>
+  <aside class="hero-side" aria-label="Repères">
+    <dl>
+      <div><dt>Formation</dt><dd>INSA Centre Val de Loire, 4<sup>e</sup> année STI</dd></div>
+      <div><dt>Domaine</dt><dd>Cybersécurité, SOC, détection, systèmes et réseaux</dd></div>
+      <div><dt>Disponibilité</dt><dd>16 à 20 semaines dès le 5 avril 2027, convention INSA</dd></div>
+    </dl>
+  </aside>
 </section>
 
-<section class="stats" aria-label="Chiffres clés">
-  <div><b>267</b><span>alertes triées lors de l'investigation d'un domaine Active Directory compromis</span></div>
-  <div><b>63</b><span>événements et 27 indicateurs documentés dans le case DFIR-IRIS</span></div>
-  <div><b>5</b><span>règles de détection Elastic Security écrites dans mon lab SOC</span></div>
-  <div><b>120&nbsp;s</b><span>de blocage automatique de l'attaquant par ma règle Wazuh</span></div>
-</section>
-
-<figure class="rule" aria-label="Extrait d'une règle de détection Wazuh">
-  <figcaption><span>local_rules.xml — mon lab Wazuh</span><span>MITRE T1110.001</span></figcaption>
-<pre><code>&lt;rule id="100002" <b>level="12"</b> frequency="6" timeframe="30"&gt;
+<section class="dark band" aria-label="Chiffres clés et règle de détection">
+  <div class="wrap">
+    <div class="band-head"><h2>La preuve, en chiffres</h2><span class="mono">Labs &amp; investigation</span></div>
+    <div class="stats">
+      <div><b>267</b><span>alertes triées lors de l'investigation d'un domaine Active Directory compromis</span></div>
+      <div><b>63<i> / </i>27</b><span>événements et indicateurs documentés dans le case DFIR-IRIS</span></div>
+      <div><b>5</b><span>règles de détection Elastic Security écrites dans mon lab SOC</span></div>
+      <div><b>120<i>&nbsp;s</i></b><span>de blocage automatique de l'attaquant par ma règle Wazuh</span></div>
+    </div>
+    <figure class="rule" aria-label="Extrait d'une règle de détection Wazuh">
+      <figcaption><b>local_rules.xml</b>Mon lab Wazuh<br>MITRE T1110.001</figcaption>
+      <div class="code"><pre><code>&lt;rule id="100002" <b>level="12"</b> frequency="6" timeframe="30"&gt;
   &lt;if_matched_sid&gt;5760&lt;/if_matched_sid&gt;
   &lt;same_source_ip /&gt;
   &lt;mitre&gt;&lt;id&gt;T1110.001&lt;/id&gt;&lt;/mitre&gt;
-&lt;/rule&gt;</code></pre>
-  <p>6 échecs SSH en 30&nbsp;s depuis la même IP&nbsp;: alerte de niveau 12, puis <strong>blocage automatique de l'attaquant par pare-feu pendant 120&nbsp;s</strong>.</p>
-</figure>
+&lt;/rule&gt;</code></pre></div>
+      <p>6 échecs SSH en 30&nbsp;s depuis la même IP&nbsp;: alerte de niveau 12, puis <strong>blocage automatique de l'attaquant par pare-feu pendant 120&nbsp;s</strong>.</p>
+    </figure>
+  </div>
+</section>
 
-<nav aria-label="Sommaire du portfolio">
+<nav class="wrap sommaire" aria-label="Sommaire du portfolio">
 <ul class="index">
 <li><a href="projets.html"><span class="num">01</span><span><b>Projets</b><span class="desc">Labs SOC, investigation Active Directory, plateforme de pentesting, développement.</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a href="apropos.html#competences"><span class="num">02</span><span><b>Compétences</b><span class="desc">Détection, systèmes et réseaux, DevOps, développement.</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a href="apropos.html#competences"><span class="num">02</span><span><b>Compétences</b><span class="desc">Cybersécurité défensive et SOC, systèmes, réseaux, développement, outils.</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
 <li><a href="apropos.html#parcours"><span class="num">03</span><span><b>Parcours</b><span class="desc">INSA Centre Val de Loire, Orange Digital Center, IRIS INSA, TOEIC 905/990.</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
 <li><a href="apropos.html#contact"><span class="num">04</span><span><b>Contact</b><span class="desc">Stage en cybersécurité, 16 à 20 semaines dès le 5 avril 2027.</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
 </ul>
 </nav>
 </main>
-<footer>
+<footer><div class="foot-in">
   <span>© <span id="y"></span> Fatoumata Binta Diallo</span>
   <a href="https://github.com/BintaTD">github.com/BintaTD</a>
-</footer>
+</div></footer>
 <script src="js/script.js"></script>
 </body>
 </html>

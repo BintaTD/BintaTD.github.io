@@ -12,27 +12,30 @@
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
-<header class="top">
-  <a class="logo" href="index.html">Binta Diallo<small>Cybersécurité · SOC · DevSecOps</small></a>
-  <nav aria-label="Navigation principale"><a href="projets.html" aria-current="page">Projets</a><a href="apropos.html">À propos</a></nav>
-</header>
-<main id="contenu">
-<h1 class="pt">Projets</h1>
-<p class="page-intro">Des labs construits de bout en bout, de la collecte de journaux à la réponse automatisée, et le développement qui va avec. Chaque projet est documenté sur GitHub.</p>
+<header class="top"><div class="top-in">
+  <a class="logo" href="index.html">Binta Diallo<small>Cybersécurité · SOC · Détection</small></a>
+  <nav aria-label="Navigation principale"><a href="projets.html" aria-current="page">Projets</a><a href="apropos.html">À propos</a><a href="apropos.html#contact">Contact</a></nav>
+</div></header>
+<main id="contenu" class="wrap">
+
+<section class="page-head">
+  <p class="mono">01 — Réalisations techniques</p>
+  <h1 class="pt">Projets</h1>
+  <p class="page-intro">Des labs construits de bout en bout, de la collecte de journaux à la réponse automatisée, et le développement qui va avec. Chaque projet est documenté sur GitHub.</p>
+</section>
 
 <div class="filters" role="group" aria-label="Filtrer les projets">
   <button class="on" data-f="all" aria-pressed="true">Tous</button><button data-f="cyber" aria-pressed="false">Cybersécurité</button><button data-f="devops" aria-pressed="false">DevOps</button><button data-f="dev" aria-pressed="false">Développement</button>
 </div>
 <p class="filter-count" id="filter-count" aria-live="polite"></p>
 
-<section id="projets" aria-label="Liste des projets">
+<section class="projets" id="projets" aria-label="Liste des projets">
 
-  <article class="proj" data-c="cyber">
-    <span class="num" aria-hidden="true">01</span>
-    <div>
-      <p class="badges"><span class="badge sev-high">Sévérité haute</span><span class="badge cat">Investigation SOC</span></p>
+  <article class="proj feature" data-c="cyber">
+    <div class="rail"><span class="num" aria-hidden="true">01</span><span class="domain">Investigation SOC · Projet phare</span></div>
+    <div class="body">
       <h3>Compromission d'un domaine Active Directory</h3>
-      <p>Projet d'équipe (3 personnes, 4A STI). À partir de 267 alertes : qualification de l'incident, reconstitution de la chaîne d'attaque, 5 machines compromises identifiées, plan de remédiation et rapport pour un client non technique.</p>
+      <p class="desc">Projet d'équipe (3 personnes, 4A STI). À partir de 267 alertes : qualification de l'incident, reconstitution de la chaîne d'attaque, 5 machines compromises identifiées, plan de remédiation et rapport pour un client non technique.</p>
       <div class="keyfigs">
         <div><b>267</b><span>alertes triées</span></div>
         <div><b>63</b><span>événements DFIR-IRIS</span></div>
@@ -42,107 +45,179 @@
       <ol class="chain" aria-label="Chaîne d'attaque reconstituée, techniques MITRE ATT&amp;CK">
         <li>Accès initial <i>T1204.004</i></li><li>Élévation de privilèges <i>T1548.002</i></li><li>Évasion <i>T1562.001</i></li><li>Mouvement latéral <i>T1047</i></li><li>Persistance <i>T1053.005</i></li><li>Vol d'identifiants <i>T1552.001</i></li><li>Domain Admin <i>T1649</i></li><li>Compromission du domaine <i>T1003.006</i></li><li>Aveuglement du SOC <i>T1562.001</i></li>
       </ol>
-      <p class="meta">Splunk · Sysmon · Suricata · DFIR-IRIS · MITRE ATT&amp;CK — <a href="https://github.com/BintaTD/soc-investigation-active-directory">Voir sur GitHub</a></p>
+      <div class="detail">
+        <div><h4>Problématique</h4><p>Distinguer, dans 267 alertes, le bruit d'une compromission réelle de domaine, puis la raconter de bout en bout.</p></div>
+        <div><h4>Objectifs</h4><p>Qualifier l'incident, reconstituer la chaîne d'attaque technique par technique, identifier les machines touchées.</p></div>
+        <div><h4>Résultats</h4><p>Chaîne MITRE ATT&amp;CK complète jusqu'à la compromission du domaine, case DFIR-IRIS documenté, plan de remédiation et rapport client.</p></div>
+      </div>
     </div>
+    <dl class="meta">
+      <dt>Technologies</dt><dd>Splunk · Sysmon · Suricata · DFIR-IRIS</dd>
+      <dt>Compétences</dt><dd>Triage d'alertes, investigation, MITRE ATT&amp;CK, rédaction de rapport d'incident</dd>
+      <dd><a class="gh" href="https://github.com/BintaTD/soc-investigation-active-directory">Voir sur GitHub →</a></dd>
+    </dl>
   </article>
 
-  <article class="proj" data-c="cyber">
-    <span class="num" aria-hidden="true">02</span>
-    <div>
-      <p class="badges"><span class="badge sev-med">Détection</span><span class="badge cat">Lab SOC</span></p>
+  <article class="proj offset" data-c="cyber">
+    <div class="rail"><span class="num" aria-hidden="true">02</span><span class="domain">Lab SOC · Détection</span></div>
+    <div class="body">
       <h3>Lab SOC avec Elastic</h3>
-      <p>Domaine Active Directory sur 3 réseaux, collecte centralisée des journaux Windows (Sysmon, WEF, Winlogbeat) et Linux (auditd, Filebeat), règles de détection dans Elastic Security.</p>
+      <p class="desc">Domaine Active Directory sur 3 réseaux, collecte centralisée des journaux Windows (Sysmon, WEF, Winlogbeat) et Linux (auditd, Filebeat), règles de détection dans Elastic Security.</p>
       <div class="keyfigs">
         <div><b>5</b><span>règles Elastic Security</span></div>
         <div><b>3</b><span>réseaux, Windows et Linux</span></div>
       </div>
-      <p class="meta">Elastic · Kibana · Sysmon — <a href="https://github.com/BintaTD/soc-lab-elastic">GitHub</a></p>
+      <div class="detail">
+        <div><h4>Problématique</h4><p>Centraliser des journaux Windows et Linux hétérogènes pour pouvoir détecter dessus.</p></div>
+        <div><h4>Objectifs</h4><p>Construire la chaîne de collecte complète, de l'agent au SIEM, sur un domaine multi-réseaux.</p></div>
+        <div><h4>Résultats</h4><p>Collecte Sysmon / WEF / Winlogbeat et auditd / Filebeat opérationnelle, 5 règles de détection écrites.</p></div>
+      </div>
     </div>
+    <dl class="meta">
+      <dt>Technologies</dt><dd>Elastic · Kibana · Sysmon · auditd</dd>
+      <dt>Compétences</dt><dd>Architecture de collecte, règles de détection, administration AD</dd>
+      <dd><a class="gh" href="https://github.com/BintaTD/soc-lab-elastic">GitHub →</a></dd>
+    </dl>
   </article>
 
-  <article class="proj" data-c="cyber">
-    <span class="num" aria-hidden="true">03</span>
-    <div>
-      <p class="badges"><span class="badge sev-high">Niveau 12</span><span class="badge cat">Réponse automatisée</span></p>
+  <article class="proj narrow" data-c="cyber">
+    <div class="rail"><span class="num" aria-hidden="true">03</span><span class="domain">Réponse automatisée · Niveau 12</span></div>
+    <div class="body">
       <h3>Lab Wazuh : brute force SSH bloqué automatiquement</h3>
-      <p>Attaque par dictionnaire avec Hydra, règle de corrélation personnalisée rattachée à MITRE ATT&amp;CK (T1110.001), Active Response avec iptables, validation chronométrée.</p>
+      <p class="desc">Attaque par dictionnaire avec Hydra, règle de corrélation personnalisée rattachée à MITRE ATT&amp;CK (T1110.001), Active Response avec iptables, validation chronométrée.</p>
       <div class="keyfigs">
         <div><b>120&nbsp;s</b><span>de blocage par pare-feu</span></div>
         <div><b>6 / 30&nbsp;s</b><span>échecs SSH avant alerte</span></div>
       </div>
-      <p class="meta">Wazuh · iptables · Hydra — <a href="https://github.com/BintaTD/soc-lab-wazuh">GitHub</a></p>
-    </div>
-  </article>
-
-  <article class="proj" data-c="devops cyber">
-    <span class="num" aria-hidden="true">04</span>
-    <div>
-      <p class="badges"><span class="badge sev-low">DevSecOps</span><span class="badge cat">Plateforme</span></p>
-      <h3>Plateforme de pentesting à la demande</h3>
-      <p>Projet de groupe : un utilisateur loue un conteneur Docker durci et obtient un terminal dans son navigateur. Auto-réparation des pannes par un Watcher. J'ai écrit le Vagrantfile, les playbooks Ansible et la liaison front-end/back-end.</p>
-      <p class="meta">Vagrant · Ansible · Docker · Traefik · Flask — <a href="https://github.com/BintaTD/projet_ODP">GitHub</a></p>
-    </div>
-  </article>
-
-  <article class="proj" data-c="cyber dev">
-    <span class="num" aria-hidden="true">05</span>
-    <div>
-      <p class="badges"><span class="badge sev-low">Sensibilisation</span><span class="badge cat">Application web</span></p>
-      <h3>Le Mur des Mots de Passe</h3>
-      <p>Application de médiation scientifique pour collégiens et lycéens : analyse d'un mot de passe, attaque en direct par dictionnaire et mutations, verdict pédagogique.</p>
-      <p class="meta">Python · Flask · Docker — <a href="https://github.com/awa-b/Sensibilisation-aux-mdp">GitHub</a></p>
-    </div>
-  </article>
-
-  <article class="proj" data-c="dev">
-    <span class="num" aria-hidden="true">06</span>
-    <div>
-      <p class="badges"><span class="badge cat">Programmation système</span></p>
-      <h3>mini-glibC</h3>
-      <p>Réécriture d'une partie de la libc au-dessus des appels système, seize commandes Unix et un shell avec redirections.</p>
-      <div class="keyfigs">
-        <div><b>16</b><span>commandes Unix réécrites</span></div>
+      <div class="detail">
+        <div><h4>Problématique</h4><p>Détecter un brute force SSH et y répondre sans attendre une intervention humaine.</p></div>
+        <div><h4>Objectifs</h4><p>Écrire une règle de corrélation sur mesure et brancher une réponse automatique.</p></div>
+        <div><h4>Résultats</h4><p>Alerte de niveau 12 dès 6 échecs en 30&nbsp;s, attaquant bloqué 120&nbsp;s par iptables, validation chronométrée.</p></div>
       </div>
-      <p class="meta">C · programmation système — <a href="https://github.com/BintaTD/mini-glibC">GitHub</a></p>
     </div>
+    <dl class="meta">
+      <dt>Technologies</dt><dd>Wazuh · iptables · Hydra</dd>
+      <dt>Compétences</dt><dd>Corrélation, MITRE ATT&amp;CK, automatisation de la réponse</dd>
+      <dd><a class="gh" href="https://github.com/BintaTD/soc-lab-wazuh">GitHub →</a></dd>
+    </dl>
   </article>
 
-  <article class="proj" data-c="dev">
-    <span class="num" aria-hidden="true">07</span>
-    <div>
-      <p class="badges"><span class="badge cat">Algorithmique</span></p>
+  <article class="proj offset" data-c="devops cyber">
+    <div class="rail"><span class="num" aria-hidden="true">04</span><span class="domain">DevSecOps · Plateforme</span></div>
+    <div class="body">
+      <h3>Plateforme de pentesting à la demande</h3>
+      <p class="desc">Projet de groupe : un utilisateur loue un conteneur Docker durci et obtient un terminal dans son navigateur. Auto-réparation des pannes par un Watcher.</p>
+      <div class="detail">
+        <div><h4>Problématique</h4><p>Mettre un environnement de pentesting isolé à disposition, à la demande, sans exposer l'hôte.</p></div>
+        <div><h4>Objectifs</h4><p>Provisionner et durcir les conteneurs, relier front-end et back-end, surveiller les pannes.</p></div>
+        <div><h4>Ma part</h4><p>J'ai écrit le Vagrantfile, les playbooks Ansible et la liaison front-end / back-end ; le Watcher assure l'auto-réparation.</p></div>
+      </div>
+    </div>
+    <dl class="meta">
+      <dt>Technologies</dt><dd>Vagrant · Ansible · Docker · Traefik · Flask</dd>
+      <dt>Compétences</dt><dd>Infrastructure as code, durcissement de conteneurs, intégration</dd>
+      <dd><a class="gh" href="https://github.com/BintaTD/projet_ODP">GitHub →</a></dd>
+    </dl>
+  </article>
+
+  <article class="proj narrow" data-c="cyber dev">
+    <div class="rail"><span class="num" aria-hidden="true">05</span><span class="domain">Sensibilisation · Application web</span></div>
+    <div class="body">
+      <h3>Le Mur des Mots de Passe</h3>
+      <p class="desc">Application de médiation scientifique pour collégiens et lycéens : analyse d'un mot de passe, attaque en direct par dictionnaire et mutations, verdict pédagogique.</p>
+      <div class="detail">
+        <div><h4>Problématique</h4><p>Rendre concrète, pour des élèves, la fragilité d'un mot de passe faible.</p></div>
+        <div><h4>Objectifs</h4><p>Montrer une attaque réelle en direct, puis expliquer le verdict sans jargon.</p></div>
+        <div><h4>Résultats</h4><p>Analyse, attaque par dictionnaire et mutations, verdict pédagogique, le tout en application web conteneurisée.</p></div>
+      </div>
+    </div>
+    <dl class="meta">
+      <dt>Technologies</dt><dd>Python · Flask · Docker</dd>
+      <dt>Compétences</dt><dd>Développement web, vulgarisation, hygiène numérique</dd>
+      <dd><a class="gh" href="https://github.com/awa-b/Sensibilisation-aux-mdp">GitHub →</a></dd>
+    </dl>
+  </article>
+
+  <article class="proj offset" data-c="dev">
+    <div class="rail"><span class="num" aria-hidden="true">06</span><span class="domain">Programmation système</span></div>
+    <div class="body">
+      <h3>mini-glibC</h3>
+      <p class="desc">Réécriture d'une partie de la libc au-dessus des appels système, seize commandes Unix et un shell avec redirections.</p>
+      <div class="keyfigs"><div><b>16</b><span>commandes Unix réécrites</span></div></div>
+      <div class="detail">
+        <div><h4>Problématique</h4><p>Comprendre ce que la bibliothèque standard fait réellement, en la réécrivant.</p></div>
+        <div><h4>Objectifs</h4><p>Reconstruire un sous-ensemble de la libc directement sur les appels système.</p></div>
+        <div><h4>Résultats</h4><p>Seize commandes Unix et un shell avec redirections, en C.</p></div>
+      </div>
+    </div>
+    <dl class="meta">
+      <dt>Technologies</dt><dd>C · appels système</dd>
+      <dt>Compétences</dt><dd>Programmation système, rigueur bas niveau</dd>
+      <dd><a class="gh" href="https://github.com/BintaTD/mini-glibC">GitHub →</a></dd>
+    </dl>
+  </article>
+
+  <article class="proj narrow" data-c="dev">
+    <div class="rail"><span class="num" aria-hidden="true">07</span><span class="domain">Algorithmique</span></div>
+    <div class="body">
       <h3>Simulateur de jeux de la vie</h3>
-      <p>Projet d'équipe en Java : algorithme naïf de Conway, voisinage de Margolus et version accélérée Hashlife.</p>
-      <p class="meta">Java · Swing — <a href="https://github.com/BintaTD/jeu-de-la-vie">GitHub</a></p>
+      <p class="desc">Projet d'équipe en Java : algorithme naïf de Conway, voisinage de Margolus et version accélérée Hashlife.</p>
+      <div class="detail">
+        <div><h4>Problématique</h4><p>Simuler des automates cellulaires sans s'effondrer sur les grandes grilles.</p></div>
+        <div><h4>Objectifs</h4><p>Comparer plusieurs approches, de l'algorithme naïf à Hashlife.</p></div>
+        <div><h4>Résultats</h4><p>Trois moteurs de simulation, dont une version accélérée, avec interface Swing.</p></div>
+      </div>
     </div>
+    <dl class="meta">
+      <dt>Technologies</dt><dd>Java · Swing</dd>
+      <dt>Compétences</dt><dd>Algorithmique, optimisation, travail d'équipe</dd>
+      <dd><a class="gh" href="https://github.com/BintaTD/jeu-de-la-vie">GitHub →</a></dd>
+    </dl>
   </article>
 
-  <article class="proj" data-c="dev">
-    <span class="num" aria-hidden="true">08</span>
-    <div>
-      <p class="badges"><span class="badge cat">Distribué</span></p>
+  <article class="proj offset" data-c="dev">
+    <div class="rail"><span class="num" aria-hidden="true">08</span><span class="domain">Systèmes distribués</span></div>
+    <div class="body">
       <h3>AI Battle Simulator</h3>
-      <p>Simulateur de bataille distribué : réseau en C, moteur de jeu et IA en Python, communiquant par IPC.</p>
-      <p class="meta">C · Python — <a href="https://github.com/diallocode/Projet_Reseau">GitHub</a></p>
+      <p class="desc">Simulateur de bataille distribué : réseau en C, moteur de jeu et IA en Python, communiquant par IPC.</p>
+      <div class="detail">
+        <div><h4>Problématique</h4><p>Faire coopérer des programmes écrits dans deux langages, sur le réseau.</p></div>
+        <div><h4>Objectifs</h4><p>Séparer le transport, le moteur de jeu et l'IA, et les faire communiquer par IPC.</p></div>
+        <div><h4>Résultats</h4><p>Architecture distribuée C / Python fonctionnelle, du socket à la décision de l'IA.</p></div>
+      </div>
     </div>
+    <dl class="meta">
+      <dt>Technologies</dt><dd>C · Python · IPC</dd>
+      <dt>Compétences</dt><dd>Programmation réseau, architecture logicielle</dd>
+      <dd><a class="gh" href="https://github.com/diallocode/Projet_Reseau">GitHub →</a></dd>
+    </dl>
   </article>
 
-  <article class="proj" data-c="dev">
-    <span class="num" aria-hidden="true">09</span>
-    <div>
-      <p class="badges"><span class="badge cat">Divers</span></p>
+  <article class="proj narrow" data-c="dev">
+    <div class="rail"><span class="num" aria-hidden="true">09</span><span class="domain">Divers</span></div>
+    <div class="body">
       <h3>Autres projets</h3>
-      <p>Bataille navale en Java (Swing, bot à deux phases de chasse) · application web PHP avec sessions et base de données · serveur Apache2 sous Gentoo en environnement virtualisé.</p>
-      <p class="meta"><a href="https://github.com/BintaTD/Bataille-navale">Bataille navale</a> · <a href="https://github.com/BintaTD/patrimoine-php">PHP</a></p>
+      <p class="desc">Bataille navale en Java (Swing, bot à deux phases de chasse) · application web PHP avec sessions et base de données · serveur Apache2 sous Gentoo en environnement virtualisé.</p>
+      <div class="detail">
+        <div><h4>Problématique</h4><p>Explorer, à chaque fois, un terrain différent : jeu, web, administration.</p></div>
+        <div><h4>Objectifs</h4><p>Aller au bout de projets complets, de l'interface au serveur.</p></div>
+        <div><h4>Résultats</h4><p>Un bot de chasse en deux phases, une application PHP avec sessions, un serveur Apache2 sous Gentoo.</p></div>
+      </div>
     </div>
+    <dl class="meta">
+      <dt>Technologies</dt><dd>Java · PHP · Gentoo · Apache2</dd>
+      <dt>Compétences</dt><dd>Développement, administration système</dd>
+      <dd><a class="gh" href="https://github.com/BintaTD/Bataille-navale">Bataille navale →</a></dd>
+      <dd><a class="gh" href="https://github.com/BintaTD/patrimoine-php">PHP →</a></dd>
+    </dl>
   </article>
 
 </section>
 </main>
-<footer>
+<footer><div class="foot-in">
   <span>© <span id="y"></span> Fatoumata Binta Diallo</span>
   <a href="https://github.com/BintaTD">github.com/BintaTD</a>
-</footer>
+</div></footer>
 <script src="js/script.js"></script>
 </body>
 </html>
