@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projets – Fatoumata Binta Diallo</title>
-<meta name="description" content="Projets de Fatoumata Binta Diallo : investigation Active Directory dans Splunk, Incident Tracker DevSecOps, labs Elastic et Wazuh, plateforme de pentesting, mini-glibC en C, développement.">
+<meta name="description" content="Projets de Fatoumata Binta Diallo : investigation Active Directory dans Splunk, Incident Tracker DevSecOps, lab Elastic, plateforme de pentesting, mini-glibC en C, développement.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -35,7 +35,7 @@
 <section class="page-head">
   <p class="mono">01 — Réalisations techniques</p>
   <h1 class="pt">Projets</h1>
-  <p class="page-intro">Comprendre un système, le construire, puis le protéger : investigation dans Splunk, labs Elastic et Wazuh, pipeline DevSecOps et développement bas niveau. Les principaux projets sont documentés sur GitHub, limites connues comprises.</p>
+  <p class="page-intro">Comprendre un système, le construire, puis le protéger : investigation dans Splunk, lab Elastic, pipeline DevSecOps et développement bas niveau. Les principaux projets sont documentés sur GitHub, limites connues comprises.</p>
 </section>
 
 <div class="filters" role="group" aria-label="Filtrer les projets">
@@ -108,6 +108,7 @@
         <div><h4>Objectifs</h4><p>Construire la chaîne de collecte complète, de l'agent au SIEM, sur un domaine multi-réseaux.</p></div>
         <div><h4>Résultats</h4><p>Collecte Sysmon / WEF / Winlogbeat et auditd / Filebeat opérationnelle, 5 règles de détection écrites.</p></div>
       </div>
+      <p class="desc">En complément, un lab Wazuh détecte une attaque par force brute SSH et bloque l'attaquant automatiquement (règle de corrélation MITRE T1110.001, Active Response iptables, blocage de 120&nbsp;s). <a class="gh" href="https://github.com/BintaTD/soc-lab-wazuh">Voir le lab Wazuh sur GitHub →</a></p>
     </div>
     <dl class="meta">
       <dt>Technologies</dt><dd>Elastic · Kibana · Sysmon · auditd</dd>
@@ -116,30 +117,9 @@
     </dl>
   </article>
 
-  <article class="proj narrow" data-c="cyber" id="lab-wazuh">
-    <div class="rail"><span class="num" aria-hidden="true">04</span><span class="domain">Réponse automatisée · Niveau 12</span></div>
-    <div class="body">
-      <h3>Lab Wazuh : brute force SSH bloqué automatiquement</h3>
-      <p class="desc">Attaque par dictionnaire avec Hydra, règle de corrélation personnalisée rattachée à MITRE ATT&amp;CK (T1110.001), Active Response avec iptables, validation chronométrée.</p>
-      <div class="keyfigs">
-        <div><b>120&nbsp;s</b><span>de blocage par pare-feu</span></div>
-        <div><b>6 / 30&nbsp;s</b><span>échecs SSH avant alerte</span></div>
-      </div>
-      <div class="detail">
-        <div><h4>Problématique</h4><p>Détecter un brute force SSH et y répondre sans attendre une intervention humaine.</p></div>
-        <div><h4>Objectifs</h4><p>Écrire une règle de corrélation sur mesure et brancher une réponse automatique.</p></div>
-        <div><h4>Résultats</h4><p>Alerte de niveau 12 dès 6 échecs en 30&nbsp;s, attaquant bloqué 120&nbsp;s par iptables, validation chronométrée.</p></div>
-      </div>
-    </div>
-    <dl class="meta">
-      <dt>Technologies</dt><dd>Wazuh · iptables · Hydra</dd>
-      <dt>Compétences</dt><dd>Corrélation, MITRE ATT&amp;CK, automatisation de la réponse</dd>
-      <dd><a class="gh" href="https://github.com/BintaTD/soc-lab-wazuh">GitHub →</a></dd>
-    </dl>
-  </article>
 
   <article class="proj offset" data-c="devops cyber" id="plateforme-pentesting">
-    <div class="rail"><span class="num" aria-hidden="true">05</span><span class="domain">DevSecOps · Plateforme</span></div>
+    <div class="rail"><span class="num" aria-hidden="true">04</span><span class="domain">DevSecOps · Plateforme</span></div>
     <div class="body">
       <h3>Plateforme de pentesting à la demande</h3>
       <p class="desc">Projet de groupe : un utilisateur loue un conteneur Docker durci et obtient un terminal dans son navigateur. Reprise après panne par un Watcher, testée en local.</p>
@@ -157,7 +137,7 @@
   </article>
 
   <article class="proj narrow" data-c="cyber dev" id="mur-mots-de-passe">
-    <div class="rail"><span class="num" aria-hidden="true">06</span><span class="domain">Sensibilisation · Application web</span></div>
+    <div class="rail"><span class="num" aria-hidden="true">05</span><span class="domain">Sensibilisation · Application web</span></div>
     <div class="body">
       <h3>Le Mur des Mots de Passe</h3>
       <p class="desc">Application de médiation scientifique pour collégiens et lycéens : analyse d'un mot de passe, attaque en direct par dictionnaire et mutations, verdict pédagogique.</p>
@@ -175,7 +155,7 @@
   </article>
 
   <article class="proj offset" data-c="dev" id="mini-glibc">
-    <div class="rail"><span class="num" aria-hidden="true">07</span><span class="domain">Programmation système</span></div>
+    <div class="rail"><span class="num" aria-hidden="true">06</span><span class="domain">Programmation système</span></div>
     <div class="body">
       <h3>mini-glibC</h3>
       <p class="desc">Réécriture d'une partie de la libc au-dessus des appels système, seize commandes Unix et un shell avec redirections.</p>
@@ -194,7 +174,7 @@
   </article>
 
   <article class="proj narrow" data-c="dev" id="jeu-de-la-vie">
-    <div class="rail"><span class="num" aria-hidden="true">08</span><span class="domain">Algorithmique</span></div>
+    <div class="rail"><span class="num" aria-hidden="true">07</span><span class="domain">Algorithmique</span></div>
     <div class="body">
       <h3>Simulateur de jeux de la vie</h3>
       <p class="desc">Projet d'équipe en Java : algorithme naïf de Conway, voisinage de Margolus et version accélérée Hashlife.</p>
@@ -212,7 +192,7 @@
   </article>
 
   <article class="proj offset" data-c="dev" id="ai-battle-simulator">
-    <div class="rail"><span class="num" aria-hidden="true">09</span><span class="domain">Systèmes distribués</span></div>
+    <div class="rail"><span class="num" aria-hidden="true">08</span><span class="domain">Systèmes distribués</span></div>
     <div class="body">
       <h3>AI Battle Simulator</h3>
       <p class="desc">Simulateur de bataille distribué : réseau en C, moteur de jeu et IA en Python, communiquant par IPC.</p>
@@ -230,7 +210,7 @@
   </article>
 
   <article class="proj narrow" data-c="dev" id="autres-projets">
-    <div class="rail"><span class="num" aria-hidden="true">10</span><span class="domain">Divers</span></div>
+    <div class="rail"><span class="num" aria-hidden="true">09</span><span class="domain">Divers</span></div>
     <div class="body">
       <h3>Autres projets</h3>
       <p class="desc">Bataille navale en Java (Swing, bot à deux phases de chasse) · application web PHP reliée à une base de données · serveur Apache2 sous Gentoo en environnement virtualisé.</p>
