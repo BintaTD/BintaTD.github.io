@@ -142,9 +142,9 @@
       <h3>Plateforme de pentesting à la demande</h3>
       <p class="desc">Projet de groupe : un utilisateur loue un conteneur Docker durci et obtient un terminal dans son navigateur. Reprise après panne par un Watcher, testée en local.</p>
       <div class="detail">
-        <div><h4>Problématique</h4><p>Mettre un environnement de pentesting isolé à disposition, à la demande, sans exposer l'hôte.</p></div>
-        <div><h4>Objectifs</h4><p>Provisionner et durcir les conteneurs, relier front-end et back-end, surveiller les pannes.</p></div>
-        <div><h4>Ma part</h4><p>J'ai écrit le Vagrantfile, les playbooks Ansible et la liaison front-end / back-end ; le Watcher assure la reprise après panne, testée en local.</p></div>
+        <div><h4>Ma part</h4><p>Projet en équipe de 4. J'ai écrit l'installation automatique des 4 machines (Vagrant et Ansible), et relié l'interface web au serveur : quand l'utilisateur clique sur « louer », son environnement se crée et un terminal s'ouvre dans son navigateur.</p></div>
+        <div><h4>Ce qui a été difficile</h4><p>Relier l'interface et le serveur. Un seul clic doit choisir une machine, créer le conteneur, l'enregistrer en base et afficher l'accès au terminal. Au début, lors de la location, les machines ne s'allouaient pas.</p></div>
+        <div><h4>Ce que j'en retiens</h4><p>Décrire une infrastructure en code permet de la recréer à l'identique. On peut relancer l'installation sans rien casser : si tout est déjà en place, rien ne change. C'est l'idempotence.</p></div>
       </div>
     </div>
     <dl class="meta">
