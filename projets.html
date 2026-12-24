@@ -60,9 +60,9 @@
         <li>Accès initial <i>T1204.004</i></li><li>Élévation de privilèges <i>T1548.002</i></li><li>Évasion <i>T1562.001</i></li><li>Mouvement latéral <i>T1047</i></li><li>Persistance <i>T1053.005</i></li><li>Vol d'identifiants <i>T1552.001</i></li><li>Domain Admin <i>T1649</i></li><li>Compromission du domaine <i>T1003.006</i></li><li>Aveuglement du SOC <i>T1562.001</i></li>
       </ol>
       <div class="detail">
-        <div><h4>Problématique</h4><p>Distinguer, dans 267 alertes, le bruit d'une compromission réelle de domaine, puis la raconter de bout en bout.</p></div>
-        <div><h4>Objectifs</h4><p>Qualifier l'incident, reconstituer la chaîne d'attaque technique par technique, identifier les machines touchées.</p></div>
-        <div><h4>Résultats</h4><p>Chaîne MITRE ATT&amp;CK complète jusqu'à la compromission du domaine, case DFIR-IRIS documenté, plan de remédiation et rapport client.</p></div>
+        <div><h4>Ma part</h4><p>TP en équipe de 3. Après une première série d'alertes guidée, nous avons mené l'enquête en autonomie. J'ai fait le triage et le regroupement des alertes par famille, retrouvé le point d'entrée, une commande piégée que l'utilisateur avait lui-même exécutée, et repéré un mot de passe laissé en clair dans un fichier. J'ai aussi analysé les commandes WMI et décodé les payloads PowerShell en Base64, travaillé sur la chronologie de l'attaque, capitalisé dans DFIR-IRIS et rédigé une partie du rapport client.</p></div>
+        <div><h4>Ce qui a été difficile</h4><p>Décider quoi regarder ensuite parmi 267 alertes, et remonter jusqu'à la toute première machine touchée.</p></div>
+        <div><h4>Ce que j'en retiens</h4><p>Séparer ce qui est prouvé de ce que je suppose, et l'expliquer à un client pour qu'il puisse décider.</p></div>
       </div>
     </div>
     <dl class="meta">
