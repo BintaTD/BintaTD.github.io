@@ -58,10 +58,6 @@
       <ol class="chain" aria-label="Chaîne d'attaque reconstituée, techniques MITRE ATT&amp;CK">
         <li>Accès initial <i>T1204.004</i></li><li>Élévation de privilèges <i>T1548.002</i></li><li>Évasion <i>T1562.001</i></li><li>Mouvement latéral <i>T1047</i></li><li>Persistance <i>T1053.005</i></li><li>Vol d'identifiants <i>T1552.001</i></li><li>Domain Admin <i>T1649</i></li><li>Compromission du domaine <i>T1003.006</i></li><li>Aveuglement du SOC <i>T1562.001</i></li>
       </ol>
-      <figure class="proj-media">
-        <img src="images/schema-splunk.jpg" alt="Schéma d’architecture SOC du TP : postes et serveurs du domaine Active Directory, collecteurs WEF et Splunk Universal Forwarder, collecte centralisée vers le serveur Splunk." loading="lazy">
-        <figcaption>Architecture SOC du TP : collecte centralisée vers Splunk.</figcaption>
-      </figure>
       <div class="detail">
         <div><h4>Ma part</h4><p>TP en équipe de 3. Après une première série d'alertes guidée, nous avons mené l'enquête en autonomie. J'ai fait le triage et le regroupement des alertes par famille, retrouvé le point d'entrée, une commande piégée que l'utilisateur avait lui-même exécutée, et repéré un mot de passe laissé en clair dans un fichier. J'ai aussi analysé les commandes WMI et décodé les payloads PowerShell en Base64, travaillé sur la chronologie de l'attaque, capitalisé dans DFIR-IRIS et rédigé une partie du rapport client.</p></div>
         <div><h4>Ce qui a été difficile</h4><p>Décider quoi regarder ensuite parmi 267 alertes, et remonter jusqu'à la toute première machine touchée.</p></div>
@@ -84,10 +80,6 @@
         <div><b>4</b><span>contrôles bloquants : SAST, secrets, SCA, DAST</span></div>
         <div><b>5 → 0</b><span>failles HIGH dans l'image, après correction</span></div>
       </div>
-      <figure class="proj-media">
-        <img src="https://raw.githubusercontent.com/BintaTD/incident-tracker-devsecops/edc3a6aea67e020f786161adbcf8a54630587e1e/docs/captures/appli-https.png" alt="Capture de l’interface web d’Incident Tracker, application de gestion d’incidents de sécurité accessible en HTTPS." loading="lazy">
-        <figcaption>L’application Incident Tracker, déployée en HTTPS.</figcaption>
-      </figure>
       <div class="detail">
         <div><h4>Ma part</h4><p>Projet personnel. J'ai assemblé le pipeline étape par étape, traité les alertes et mis en place le déploiement. J'ai été guidée par une IA (Claude), qui a écrit l'essentiel du code de l'application.</p></div>
         <div><h4>Ce qui a été difficile</h4><p>C'était mon premier pipeline, et je ne savais pas par où commencer. J'ai avancé contrôle par contrôle : un seul outil à la fois, et je ne passais au suivant qu'une fois le pipeline au vert.</p></div>
@@ -110,10 +102,6 @@
         <div><b>5</b><span>règles Elastic Security</span></div>
         <div><b>3</b><span>réseaux segmentés, Windows et Linux</span></div>
       </div>
-      <figure class="proj-media">
-        <img src="https://raw.githubusercontent.com/BintaTD/soc-lab-elastic/9f4a08297fbb6e32b275f34d4a6d534d68f7d448/architecture.png" alt="Schéma d’architecture du lab Elastic : trois réseaux segmentés reliés par un routeur-pare-feu, avec domaine Active Directory, postes Windows et Linux, collecteurs et serveur Elastic." loading="lazy">
-        <figcaption>Architecture du lab : trois réseaux, une collecte centralisée.</figcaption>
-      </figure>
       <div class="detail">
         <div><h4>Ma part</h4><p>J'ai tout monté moi-même : 8 machines virtuelles, dont un routeur, un domaine Active Directory, des postes Windows et Linux, deux collecteurs de journaux et le serveur Elastic. J'ai ensuite écrit 5 règles de détection.</p></div>
         <div><h4>Ce qui a été difficile</h4><p>Créer les réseaux virtuels pour mes machines et faire communiquer les trois réseaux. Pas de problème majeur, mais c'est l'étape qui demande le plus de rigueur : une erreur d'adressage et plus rien ne se parle.</p></div>
@@ -170,10 +158,6 @@
     <div class="body">
       <h3>Le Mur des Mots de Passe</h3>
       <p class="desc">Application de médiation scientifique pour collégiens et lycéens : analyse d'un mot de passe, attaque en direct par dictionnaire et mutations, verdict pédagogique.</p>
-      <figure class="proj-media">
-        <img src="images/poster-mur-mots-de-passe.png" alt="Poster de sensibilisation du Mur des Mots de Passe : « 123456 ? On a vu venir. », conseils pour choisir un mot de passe long et imprévisible, destiné aux collégiens et lycéens." loading="lazy">
-        <figcaption>Le poster de sensibilisation, pour les collégiens et lycéens.</figcaption>
-      </figure>
       <div class="detail">
         <div><h4>Ma part</h4><p>Projet en équipe de 4, pour des collégiens et lycéens. J'ai écrit le moteur qui tente de retrouver le mot de passe (hachage, dictionnaire, variantes) et relié l'interface au serveur. J'ai aussi rédigé le rapport et créé le poster.</p></div>
         <div><h4>Ce qui a été difficile</h4><p>Tester des millions de mots de passe, avec leurs variantes, sans tout stocker. Nous avons d'abord enregistré les versions hachées dans des fichiers, mais cela demandait trop d'espace et ne pouvait pas être poussé sur Git. Nous avons donc choisi de les calculer au fur et à mesure.</p></div>
@@ -192,10 +176,6 @@
     <div class="body">
       <h3>AI Battle Simulator</h3>
       <p class="desc">Simulateur de bataille distribué : réseau en C, moteur de jeu et IA en Python, communiquant par IPC.</p>
-      <figure class="proj-media">
-        <img src="images/ai-battle-simulator.png" alt="Capture d’AI Battle Simulator : deux équipes de 27 unités, arbalétriers, chevaliers et piquiers, déployées face à face sur le champ de bataille, avec la minimap en bas à droite." loading="lazy">
-        <figcaption>Deux équipes de 27 unités face à face.</figcaption>
-      </figure>
       <div class="detail">
         <div><h4>Ma part</h4><p>Projet en équipe de 6. Côté Python, j'ai adapté les scénarios à plusieurs joueurs, puis travaillé sur la synchronisation de la partie : propriété des unités, mort d'une unité et alliances.</p></div>
         <div><h4>Ce qui a été difficile</h4><p>Choisir l'architecture en équipe : quelles informations envoyer, à quel moment, et comment faire dialoguer le programme en C et celui en Python.</p></div>
