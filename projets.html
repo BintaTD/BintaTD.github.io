@@ -178,9 +178,9 @@
       <h3>AI Battle Simulator</h3>
       <p class="desc">Simulateur de bataille distribué : réseau en C, moteur de jeu et IA en Python, communiquant par IPC.</p>
       <div class="detail">
-        <div><h4>Problématique</h4><p>Faire coopérer des programmes écrits dans deux langages, sur le réseau.</p></div>
-        <div><h4>Objectifs</h4><p>Séparer le transport, le moteur de jeu et l'IA, et les faire communiquer par IPC.</p></div>
-        <div><h4>Résultats</h4><p>Architecture distribuée C / Python fonctionnelle, du socket à la décision de l'IA.</p></div>
+        <div><h4>Ma part</h4><p>Projet en équipe de 6. Côté Python, j'ai adapté les scénarios à plusieurs joueurs, puis travaillé sur la synchronisation de la partie : propriété des unités, mort d'une unité et alliances.</p></div>
+        <div><h4>Ce qui a été difficile</h4><p>Choisir l'architecture en équipe : quelles informations envoyer, à quel moment, et comment faire dialoguer le programme en C et celui en Python.</p></div>
+        <div><h4>Ce que j'en retiens</h4><p>En réseau, un message peut arriver en retard ou se perdre. Chaque joueur doit pourtant voir la même partie, donc il faut choisir ce qu'on envoie et vérifier que c'est bien reçu.</p></div>
       </div>
     </div>
     <dl class="meta">
