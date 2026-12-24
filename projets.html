@@ -104,9 +104,9 @@
         <div><b>3</b><span>réseaux segmentés, Windows et Linux</span></div>
       </div>
       <div class="detail">
-        <div><h4>Problématique</h4><p>Centraliser des journaux Windows et Linux hétérogènes pour pouvoir détecter dessus.</p></div>
-        <div><h4>Objectifs</h4><p>Construire la chaîne de collecte complète, de l'agent au SIEM, sur un domaine multi-réseaux.</p></div>
-        <div><h4>Résultats</h4><p>Collecte Sysmon / WEF / Winlogbeat et auditd / Filebeat opérationnelle, 5 règles de détection écrites.</p></div>
+        <div><h4>Ma part</h4><p>J'ai tout monté moi-même : 8 machines virtuelles, dont un routeur, un domaine Active Directory, des postes Windows et Linux, deux collecteurs de journaux et le serveur Elastic. J'ai ensuite écrit 5 règles de détection.</p></div>
+        <div><h4>Ce qui a été difficile</h4><p>Créer les réseaux virtuels pour mes machines et faire communiquer les trois réseaux. Pas de problème majeur, mais c'est l'étape qui demande le plus de rigueur : une erreur d'adressage et plus rien ne se parle.</p></div>
+        <div><h4>Ce que j'en retiens</h4><p>Il faut d'abord savoir ce qu'on veut détecter. Ce choix décide des journaux à collecter et des règles à écrire.</p></div>
       </div>
       <p class="desc">En complément, un lab Wazuh détecte une attaque par force brute SSH et bloque l'attaquant automatiquement (règle de corrélation MITRE T1110.001, Active Response iptables, blocage de 120&nbsp;s). <a class="gh" href="https://github.com/BintaTD/soc-lab-wazuh">Voir le lab Wazuh sur GitHub →</a></p>
     </div>
