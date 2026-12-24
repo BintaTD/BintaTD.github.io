@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projets – Fatoumata Binta Diallo</title>
-<meta name="description" content="Projets cybersécurité de Fatoumata Binta Diallo : investigation SOC Active Directory, labs Elastic et Wazuh, plateforme de pentesting, développement.">
+<meta name="description" content="Projets de Fatoumata Binta Diallo : investigation Active Directory dans Splunk, Incident Tracker DevSecOps, labs Elastic et Wazuh, plateforme de pentesting, mini-glibC en C, développement.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -35,7 +35,7 @@
 <section class="page-head">
   <p class="mono">01 — Réalisations techniques</p>
   <h1 class="pt">Projets</h1>
-  <p class="page-intro">Des labs construits de bout en bout, de la collecte de journaux à la réponse automatisée, et le développement qui va avec. Chaque projet est documenté sur GitHub.</p>
+  <p class="page-intro">Comprendre un système, le construire, puis le protéger : investigation dans Splunk, labs Elastic et Wazuh, pipeline DevSecOps et développement bas niveau. Les principaux projets sont documentés sur GitHub, limites connues comprises.</p>
 </section>
 
 <div class="filters" role="group" aria-label="Filtrer les projets">
@@ -45,13 +45,13 @@
 
 <section class="projets" id="projets" aria-label="Liste des projets">
 
-  <article class="proj feature" data-c="cyber">
+  <article class="proj feature" data-c="cyber" id="investigation-ad">
     <div class="rail"><span class="num" aria-hidden="true">01</span><span class="domain">Investigation SOC · Projet phare</span></div>
     <div class="body">
       <h3>Compromission d'un domaine Active Directory</h3>
       <p class="desc">Projet d'équipe (3 personnes, 4A STI). À partir de 267 alertes : qualification de l'incident, reconstitution de la chaîne d'attaque, 5 machines compromises identifiées, plan de remédiation et rapport pour un client non technique.</p>
       <div class="keyfigs">
-        <div><b>267</b><span>alertes triées</span></div>
+        <div><b>267</b><span>alertes triées, en équipe de 3</span></div>
         <div><b>63</b><span>événements DFIR-IRIS</span></div>
         <div><b>27</b><span>indicateurs de compromission</span></div>
         <div><b>5</b><span>machines compromises</span></div>
@@ -72,7 +72,7 @@
     </dl>
   </article>
 
-  <article class="proj offset" data-c="devops cyber">
+  <article class="proj offset" data-c="devops cyber" id="incident-tracker">
     <div class="rail"><span class="num" aria-hidden="true">02</span><span class="domain">DevSecOps · Pipeline de sécurité</span></div>
     <div class="body">
       <h3>Incident Tracker : la sécurité à chaque étape</h3>
@@ -94,14 +94,14 @@
     </dl>
   </article>
 
-  <article class="proj offset" data-c="cyber">
+  <article class="proj offset" data-c="cyber" id="lab-elastic">
     <div class="rail"><span class="num" aria-hidden="true">03</span><span class="domain">Lab SOC · Détection</span></div>
     <div class="body">
       <h3>Lab SOC avec Elastic</h3>
       <p class="desc">Domaine Active Directory sur 3 réseaux, collecte centralisée des journaux Windows (Sysmon, WEF, Winlogbeat) et Linux (auditd, Filebeat), règles de détection dans Elastic Security.</p>
       <div class="keyfigs">
         <div><b>5</b><span>règles Elastic Security</span></div>
-        <div><b>3</b><span>réseaux, Windows et Linux</span></div>
+        <div><b>3</b><span>réseaux segmentés, Windows et Linux</span></div>
       </div>
       <div class="detail">
         <div><h4>Problématique</h4><p>Centraliser des journaux Windows et Linux hétérogènes pour pouvoir détecter dessus.</p></div>
@@ -116,7 +116,7 @@
     </dl>
   </article>
 
-  <article class="proj narrow" data-c="cyber">
+  <article class="proj narrow" data-c="cyber" id="lab-wazuh">
     <div class="rail"><span class="num" aria-hidden="true">04</span><span class="domain">Réponse automatisée · Niveau 12</span></div>
     <div class="body">
       <h3>Lab Wazuh : brute force SSH bloqué automatiquement</h3>
@@ -138,15 +138,15 @@
     </dl>
   </article>
 
-  <article class="proj offset" data-c="devops cyber">
+  <article class="proj offset" data-c="devops cyber" id="plateforme-pentesting">
     <div class="rail"><span class="num" aria-hidden="true">05</span><span class="domain">DevSecOps · Plateforme</span></div>
     <div class="body">
       <h3>Plateforme de pentesting à la demande</h3>
-      <p class="desc">Projet de groupe : un utilisateur loue un conteneur Docker durci et obtient un terminal dans son navigateur. Auto-réparation des pannes par un Watcher.</p>
+      <p class="desc">Projet de groupe : un utilisateur loue un conteneur Docker durci et obtient un terminal dans son navigateur. Reprise après panne par un Watcher, testée en local.</p>
       <div class="detail">
         <div><h4>Problématique</h4><p>Mettre un environnement de pentesting isolé à disposition, à la demande, sans exposer l'hôte.</p></div>
         <div><h4>Objectifs</h4><p>Provisionner et durcir les conteneurs, relier front-end et back-end, surveiller les pannes.</p></div>
-        <div><h4>Ma part</h4><p>J'ai écrit le Vagrantfile, les playbooks Ansible et la liaison front-end / back-end ; le Watcher assure l'auto-réparation.</p></div>
+        <div><h4>Ma part</h4><p>J'ai écrit le Vagrantfile, les playbooks Ansible et la liaison front-end / back-end ; le Watcher assure la reprise après panne, testée en local.</p></div>
       </div>
     </div>
     <dl class="meta">
@@ -156,7 +156,7 @@
     </dl>
   </article>
 
-  <article class="proj narrow" data-c="cyber dev">
+  <article class="proj narrow" data-c="cyber dev" id="mur-mots-de-passe">
     <div class="rail"><span class="num" aria-hidden="true">06</span><span class="domain">Sensibilisation · Application web</span></div>
     <div class="body">
       <h3>Le Mur des Mots de Passe</h3>
@@ -174,7 +174,7 @@
     </dl>
   </article>
 
-  <article class="proj offset" data-c="dev">
+  <article class="proj offset" data-c="dev" id="mini-glibc">
     <div class="rail"><span class="num" aria-hidden="true">07</span><span class="domain">Programmation système</span></div>
     <div class="body">
       <h3>mini-glibC</h3>
@@ -193,7 +193,7 @@
     </dl>
   </article>
 
-  <article class="proj narrow" data-c="dev">
+  <article class="proj narrow" data-c="dev" id="jeu-de-la-vie">
     <div class="rail"><span class="num" aria-hidden="true">08</span><span class="domain">Algorithmique</span></div>
     <div class="body">
       <h3>Simulateur de jeux de la vie</h3>
@@ -211,7 +211,7 @@
     </dl>
   </article>
 
-  <article class="proj offset" data-c="dev">
+  <article class="proj offset" data-c="dev" id="ai-battle-simulator">
     <div class="rail"><span class="num" aria-hidden="true">09</span><span class="domain">Systèmes distribués</span></div>
     <div class="body">
       <h3>AI Battle Simulator</h3>
@@ -229,15 +229,15 @@
     </dl>
   </article>
 
-  <article class="proj narrow" data-c="dev">
+  <article class="proj narrow" data-c="dev" id="autres-projets">
     <div class="rail"><span class="num" aria-hidden="true">10</span><span class="domain">Divers</span></div>
     <div class="body">
       <h3>Autres projets</h3>
-      <p class="desc">Bataille navale en Java (Swing, bot à deux phases de chasse) · application web PHP avec sessions et base de données · serveur Apache2 sous Gentoo en environnement virtualisé.</p>
+      <p class="desc">Bataille navale en Java (Swing, bot à deux phases de chasse) · application web PHP reliée à une base de données · serveur Apache2 sous Gentoo en environnement virtualisé.</p>
       <div class="detail">
         <div><h4>Problématique</h4><p>Explorer, à chaque fois, un terrain différent : jeu, web, administration.</p></div>
         <div><h4>Objectifs</h4><p>Aller au bout de projets complets, de l'interface au serveur.</p></div>
-        <div><h4>Résultats</h4><p>Un bot de chasse en deux phases, une application PHP avec sessions, un serveur Apache2 sous Gentoo.</p></div>
+        <div><h4>Résultats</h4><p>Un bot de chasse en deux phases, une application PHP reliée à une base de données, un serveur Apache2 sous Gentoo.</p></div>
       </div>
     </div>
     <dl class="meta">

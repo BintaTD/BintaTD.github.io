@@ -365,3 +365,9 @@ footer a:hover{text-decoration:underline;text-decoration-color:var(--green);text
   .lang-grid li+li{border-left:none;padding-left:0}
   .page-hero-art{opacity:.45}
 }
+
+/* Correctifs audit 24/12/2026 : marges des pages intérieures, pied de page mobile, étiquettes lisibles, ancres projets */
+.wrap.block{padding-left:var(--pad);padding-right:var(--pad)}
+.home-footer nav{flex-wrap:wrap}
+.proj .domain,.detail h4,.proj .meta dt,.keyfigs span,.home-card-cat,.home-hero-tag,.links a span,.lang b{font-size:.8125rem}
+.proj{scroll-margin-top:2rem}
