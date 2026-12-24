@@ -373,3 +373,6 @@ footer a:hover{text-decoration:underline;text-decoration-color:var(--green);text
 .home-footer nav{flex-wrap:wrap}
 .proj .domain,.detail h4,.proj .meta dt,.keyfigs span,.home-card-cat,.home-hero-tag,.links a span,.lang b{font-size:.8125rem}
 .proj{scroll-margin-top:2rem}
+.proj-media{margin-top:2rem;border:1px solid var(--line-l);padding:.75rem}
+.proj-media img{display:block;width:100%;max-width:100%;height:auto}
+.proj-media figcaption{font-family:var(--mono);font-size:.8125rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(23,26,32,.78);margin-top:.75rem}

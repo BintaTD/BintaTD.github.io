@@ -80,6 +80,10 @@
         <div><b>4</b><span>contrôles bloquants : SAST, secrets, SCA, DAST</span></div>
         <div><b>5 → 0</b><span>failles HIGH dans l'image, après correction</span></div>
       </div>
+      <figure class="proj-media">
+        <img src="https://raw.githubusercontent.com/BintaTD/incident-tracker-devsecops/edc3a6aea67e020f786161adbcf8a54630587e1e/docs/captures/appli-https.png" alt="Capture de l’interface web d’Incident Tracker, application de gestion d’incidents de sécurité accessible en HTTPS." loading="lazy">
+        <figcaption>L’application Incident Tracker, déployée en HTTPS.</figcaption>
+      </figure>
       <div class="detail">
         <div><h4>Ma part</h4><p>Projet personnel. J'ai assemblé le pipeline étape par étape, traité les alertes et mis en place le déploiement. J'ai été guidée par une IA (Claude), qui a écrit l'essentiel du code de l'application.</p></div>
         <div><h4>Ce qui a été difficile</h4><p>C'était mon premier pipeline, et je ne savais pas par où commencer. J'ai avancé contrôle par contrôle : un seul outil à la fois, et je ne passais au suivant qu'une fois le pipeline au vert.</p></div>
@@ -102,6 +106,10 @@
         <div><b>5</b><span>règles Elastic Security</span></div>
         <div><b>3</b><span>réseaux segmentés, Windows et Linux</span></div>
       </div>
+      <figure class="proj-media">
+        <img src="https://raw.githubusercontent.com/BintaTD/soc-lab-elastic/9f4a08297fbb6e32b275f34d4a6d534d68f7d448/architecture.png" alt="Schéma d’architecture du lab Elastic : trois réseaux segmentés reliés par un routeur-pare-feu, avec domaine Active Directory, postes Windows et Linux, collecteurs et serveur Elastic." loading="lazy">
+        <figcaption>Architecture du lab : trois réseaux, une collecte centralisée.</figcaption>
+      </figure>
       <div class="detail">
         <div><h4>Ma part</h4><p>J'ai tout monté moi-même : 8 machines virtuelles, dont un routeur, un domaine Active Directory, des postes Windows et Linux, deux collecteurs de journaux et le serveur Elastic. J'ai ensuite écrit 5 règles de détection.</p></div>
         <div><h4>Ce qui a été difficile</h4><p>Créer les réseaux virtuels pour mes machines et faire communiquer les trois réseaux. Pas de problème majeur, mais c'est l'étape qui demande le plus de rigueur : une erreur d'adressage et plus rien ne se parle.</p></div>
