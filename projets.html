@@ -124,9 +124,9 @@
       <p class="desc">Réécriture d'une partie de la libc au-dessus des appels système, seize commandes Unix et un shell avec redirections.</p>
       <div class="keyfigs"><div><b>16</b><span>commandes Unix réécrites</span></div></div>
       <div class="detail">
-        <div><h4>Problématique</h4><p>Comprendre ce que la bibliothèque standard fait réellement, en la réécrivant.</p></div>
-        <div><h4>Objectifs</h4><p>Reconstruire un sous-ensemble de la libc directement sur les appels système.</p></div>
-        <div><h4>Résultats</h4><p>Seize commandes Unix et un shell avec redirections, en C.</p></div>
+        <div><h4>Ma part</h4><p>Projet individuel. J'ai réécrit une partie de la bibliothèque C, seize commandes Unix et un shell.</p></div>
+        <div><h4>Ce qui a été difficile</h4><p>Réécrire chaque commande avec les seuls appels système, sans aucune bibliothèque standard. À chaque étape, je devais vérifier que j'utilisais l'appel demandé, et pas seulement une solution qui marchait. Le plus dur a été mini_calloc : la multiplication qui peut déborder, et la gestion des blocs libres.</p></div>
+        <div><h4>Ce que j'en retiens</h4><p>Quand j'utilise printf aujourd'hui, je sais ce qui se passe avant l'affichage : le texte attend d'abord en mémoire, et ne s'affiche qu'au retour à la ligne ou quand la zone est pleine.</p></div>
       </div>
     </div>
     <dl class="meta">
