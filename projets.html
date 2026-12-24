@@ -72,8 +72,30 @@
     </dl>
   </article>
 
+  <article class="proj offset" data-c="devops cyber">
+    <div class="rail"><span class="num" aria-hidden="true">02</span><span class="domain">DevSecOps · Pipeline de sécurité</span></div>
+    <div class="body">
+      <h3>Incident Tracker : la sécurité à chaque étape</h3>
+      <p class="desc">Application web de gestion d'incidents de sécurité (Flask, PostgreSQL), contrôlée à chaque modification par un pipeline DevSecOps complet, et déployée entièrement en code.</p>
+      <div class="keyfigs">
+        <div><b>4</b><span>contrôles bloquants : SAST, secrets, SCA, DAST</span></div>
+        <div><b>5 → 0</b><span>failles HIGH dans l'image, après correction</span></div>
+      </div>
+      <div class="detail">
+        <div><h4>Problématique</h4><p>Intégrer la sécurité du commit jusqu'au déploiement, et pas seulement la vérifier à la fin.</p></div>
+        <div><h4>Objectifs</h4><p>Contrôler le code, les secrets, l'image et l'application en marche, avec des contrôles qui bloquent vraiment.</p></div>
+        <div><h4>Résultats</h4><p>Semgrep, Gitleaks, Trivy et OWASP ZAP en pipeline GitHub Actions ; faux secret et injections volontaires bloqués ; 5 failles HIGH éliminées ; déploiement Vagrant et Ansible reproductible, nginx, HTTPS, pare-feu, application sans root.</p></div>
+      </div>
+    </div>
+    <dl class="meta">
+      <dt>Technologies</dt><dd>Python · Flask · PostgreSQL · Docker · GitHub Actions · Vagrant · Ansible · nginx</dd>
+      <dt>Compétences</dt><dd>DevSecOps, SAST/DAST/SCA, durcissement, infrastructure as code</dd>
+      <dd><a class="gh" href="https://github.com/BintaTD/incident-tracker-devsecops">GitHub →</a></dd>
+    </dl>
+  </article>
+
   <article class="proj offset" data-c="cyber">
-    <div class="rail"><span class="num" aria-hidden="true">02</span><span class="domain">Lab SOC · Détection</span></div>
+    <div class="rail"><span class="num" aria-hidden="true">03</span><span class="domain">Lab SOC · Détection</span></div>
     <div class="body">
       <h3>Lab SOC avec Elastic</h3>
       <p class="desc">Domaine Active Directory sur 3 réseaux, collecte centralisée des journaux Windows (Sysmon, WEF, Winlogbeat) et Linux (auditd, Filebeat), règles de détection dans Elastic Security.</p>
@@ -95,7 +117,7 @@
   </article>
 
   <article class="proj narrow" data-c="cyber">
-    <div class="rail"><span class="num" aria-hidden="true">03</span><span class="domain">Réponse automatisée · Niveau 12</span></div>
+    <div class="rail"><span class="num" aria-hidden="true">04</span><span class="domain">Réponse automatisée · Niveau 12</span></div>
     <div class="body">
       <h3>Lab Wazuh : brute force SSH bloqué automatiquement</h3>
       <p class="desc">Attaque par dictionnaire avec Hydra, règle de corrélation personnalisée rattachée à MITRE ATT&amp;CK (T1110.001), Active Response avec iptables, validation chronométrée.</p>
@@ -117,7 +139,7 @@
   </article>
 
   <article class="proj offset" data-c="devops cyber">
-    <div class="rail"><span class="num" aria-hidden="true">04</span><span class="domain">DevSecOps · Plateforme</span></div>
+    <div class="rail"><span class="num" aria-hidden="true">05</span><span class="domain">DevSecOps · Plateforme</span></div>
     <div class="body">
       <h3>Plateforme de pentesting à la demande</h3>
       <p class="desc">Projet de groupe : un utilisateur loue un conteneur Docker durci et obtient un terminal dans son navigateur. Auto-réparation des pannes par un Watcher.</p>
@@ -135,7 +157,7 @@
   </article>
 
   <article class="proj narrow" data-c="cyber dev">
-    <div class="rail"><span class="num" aria-hidden="true">05</span><span class="domain">Sensibilisation · Application web</span></div>
+    <div class="rail"><span class="num" aria-hidden="true">06</span><span class="domain">Sensibilisation · Application web</span></div>
     <div class="body">
       <h3>Le Mur des Mots de Passe</h3>
       <p class="desc">Application de médiation scientifique pour collégiens et lycéens : analyse d'un mot de passe, attaque en direct par dictionnaire et mutations, verdict pédagogique.</p>
@@ -153,7 +175,7 @@
   </article>
 
   <article class="proj offset" data-c="dev">
-    <div class="rail"><span class="num" aria-hidden="true">06</span><span class="domain">Programmation système</span></div>
+    <div class="rail"><span class="num" aria-hidden="true">07</span><span class="domain">Programmation système</span></div>
     <div class="body">
       <h3>mini-glibC</h3>
       <p class="desc">Réécriture d'une partie de la libc au-dessus des appels système, seize commandes Unix et un shell avec redirections.</p>
@@ -172,7 +194,7 @@
   </article>
 
   <article class="proj narrow" data-c="dev">
-    <div class="rail"><span class="num" aria-hidden="true">07</span><span class="domain">Algorithmique</span></div>
+    <div class="rail"><span class="num" aria-hidden="true">08</span><span class="domain">Algorithmique</span></div>
     <div class="body">
       <h3>Simulateur de jeux de la vie</h3>
       <p class="desc">Projet d'équipe en Java : algorithme naïf de Conway, voisinage de Margolus et version accélérée Hashlife.</p>
@@ -190,7 +212,7 @@
   </article>
 
   <article class="proj offset" data-c="dev">
-    <div class="rail"><span class="num" aria-hidden="true">08</span><span class="domain">Systèmes distribués</span></div>
+    <div class="rail"><span class="num" aria-hidden="true">09</span><span class="domain">Systèmes distribués</span></div>
     <div class="body">
       <h3>AI Battle Simulator</h3>
       <p class="desc">Simulateur de bataille distribué : réseau en C, moteur de jeu et IA en Python, communiquant par IPC.</p>
@@ -208,7 +230,7 @@
   </article>
 
   <article class="proj narrow" data-c="dev">
-    <div class="rail"><span class="num" aria-hidden="true">09</span><span class="domain">Divers</span></div>
+    <div class="rail"><span class="num" aria-hidden="true">10</span><span class="domain">Divers</span></div>
     <div class="body">
       <h3>Autres projets</h3>
       <p class="desc">Bataille navale en Java (Swing, bot à deux phases de chasse) · application web PHP avec sessions et base de données · serveur Apache2 sous Gentoo en environnement virtualisé.</p>
